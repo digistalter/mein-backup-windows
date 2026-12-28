@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Only downloads makeappx and makepri from Microsoft, so no Visual Studio or Windows SDK is needed. -->
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup><PackageDownload Include="Microsoft.Windows.SDK.BuildTools" Version="[10.0.26100.9457]" /></ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<UserControl x:Class="LocalBackup.App.Pages.FolderTiles" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:LocalBackup.App">
+  <UserControl.Resources>
+    <DataTemplate DataType="{x:Type l:FolderTile}"><Grid Margin="6" Height="116">
+      <Button Style="{StaticResource Tile}" Command="{Binding Toggle}" Padding="16,14" ToolTip="{Binding Path}" AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Info}">
+        <Grid><l:Iso Kind="sheet" Glyph="{Binding Glyph}" Tint="{Binding Tint}" Dark="{Binding Color}" Height="42" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-2,-2,0,0" />
+          <ContentControl Style="{StaticResource Tick}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,-2,0" />
+          <StackPanel VerticalAlignment="Bottom"><TextBlock Text="{Binding Name}" Style="{StaticResource OneLine}" FontWeight="SemiBold" /><TextBlock Text="{Binding Info}" Style="{StaticResource WarnText}" /></StackPanel></Grid></Button>
+      <Button Style="{StaticResource InfoButton}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,9,9" Visibility="{Binding Rest, Converter={StaticResource ShowIf}}" ToolTip="{l:T 'Downloads und alle übrigen Ordner in deinem Benutzerordner'}" /></Grid></DataTemplate>
+    <DataTemplate DataType="{x:Type l:AddTile}">
+      <Button Command="{Binding Add}" Margin="6" Height="116" Foreground="{DynamicResource Muted}" FocusVisualStyle="{StaticResource Focus}" AutomationProperties.Name="{l:T 'Eigenen Ordner hinzufügen'}">
+        <Button.Template><ControlTemplate TargetType="Button"><Grid><Rectangle x:Name="R" RadiusX="14" RadiusY="14" Stroke="{DynamicResource ControlEdge}" StrokeThickness="1.5" StrokeDashArray="3 2.5" Fill="Transparent" />
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" FontSize="18" Margin="0,0,0,8" /><TextBlock Text="{l:T 'Ordner'}" HorizontalAlignment="Center" /></StackPanel></Grid>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="R" Property="Fill" Value="{DynamicResource Hover}" /><Setter Property="Foreground" Value="{DynamicResource Text}" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45" /></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button></DataTemplate>
+  </UserControl.Resources>
+  <ScrollViewer Style="{StaticResource Scroll}"><ItemsControl ItemsSource="{Binding Tiles}" Focusable="False" Margin="6,-4"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" VerticalAlignment="Top" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></ScrollViewer>
+</UserControl>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalBackup.App/LocalBackup.App.csproj" />
+    <Project Path="src/LocalBackup.Core/LocalBackup.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LocalBackup.Tests/LocalBackup.Tests.csproj" />
+  </Folder>
+</Solution>
