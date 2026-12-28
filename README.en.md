@@ -1,4 +1,4 @@
-# My Local Backup
+# My Backup for Windows
 
 Automatic daily folder backup for Windows. It copies your files to a second hard drive, an external drive, a USB stick or a network drive (NAS, router, another PC). Works with a local account, without any cloud.
 
