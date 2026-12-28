@@ -1,4 +1,4 @@
-# Mein Backup
+# Mein Backup für Windows
 
 Automatisches Backup für Windows, auch mit lokalem Konto. Sichert deine Ordner jeden Tag auf eine zweite Festplatte, eine externe Festplatte, einen USB-Stick oder ein Netzlaufwerk (NAS, FRITZ!Box, anderer PC). Ohne Cloud.
 
